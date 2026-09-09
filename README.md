@@ -24,17 +24,37 @@ This project is a website for a pizzeria, where customers can view the menu of p
 
 - **JavaScript, Firebase Firestore, and Storage**: JavaScript handles dynamic functionality, and Firebase Firestore is used as the database to store and update menu items and company information in real-time. Firebase Storage is used to store and retrieve pizza and beverage images.
 
+## Project Structure 📁
+
+```
+.
+├── user/
+│   ├── index.html          # Customer-facing page: menu, location, mission and values
+│   └── styles.css          # Styles for the customer page, including dark mode
+├── admin/
+│   ├── admin.html          # Administration panel: manage menu items
+│   ├── edit.html           # Edit an existing menu item
+│   ├── stylesAdmin.css     # Styles for the administration panel
+│   └── stylesEdit.css      # Styles for the edit screen
+├── img/                    # Local images used by the site
+└── config.js               # Firebase configuration (Firestore and Storage)
+```
+
+> The site has **two entry points**: `user/index.html` for customers and
+> `admin/admin.html` for the administrator, who can add and edit menu items
+> without touching any code.
+
 ## Installation and Setup 🚀
 
 1. Download the repository or clone the project to your local machine.
 
-2. Open the `index.html` file in your web browser to view the main page.
+2. Open the `user/index.html` file in your web browser to view the customer-facing page, or `admin/admin.html` to open the administration panel.
 
 3. Configure your own Firebase project following Firebase instructions. Obtain the configuration credentials, including the "API Key," and ensure you replace the `firebaseConfig` variable in the `config.js` file with your own credentials provided by Firebase.
 
 4. Create a Cloud Firestore database in Firebase with the necessary collections for pizza and beverage menus and the Mission, Vision, and Values section.
 
-5. Store pizza and beverage images in Firebase Storage and update image paths in the `index.html` file to suit your specific needs.
+5. Store pizza and beverage images in Firebase Storage and update the image paths in `user/index.html` to suit your specific needs.
 
 ## Additional Notes 📝
 
@@ -52,4 +72,9 @@ This project is licensed under the MIT License. You can refer to the `LICENSE` f
 
 ---
 
-I hope this description covers all the essential features and details of the pizzeria website. If you have any questions or suggestions, don't hesitate to reach out to the development team. Enjoy your delightful experience at the Pizzeria! 🍕🎉
+## Author 👨‍💻
+
+**Luis Gerardo Mancilla** — Systems Engineer
+[Portfolio](https://luis3698.github.io/responsive-personal-portfolio/) ·
+[LinkedIn](https://www.linkedin.com/in/luis-mancilla-750327374/) ·
+[GitHub](https://github.com/luis3698)
