@@ -29,8 +29,10 @@ This project is a website for a pizzeria, where customers can view the menu of p
 ```
 .
 ├── user/
-│   ├── index.html          # Customer-facing page: menu, location, mission and values
-│   └── styles.css          # Styles for the customer page, including dark mode
+│   ├── index.html          # Customer-facing page: menu, hours, location, WhatsApp order
+│   ├── styles.css          # Design system with two themes (oven / flour)
+│   ├── app.js              # Menu rendering, tabs, open/closed status, WhatsApp link, theme
+│   └── menu-local.js       # Built-in menu used when Firebase is not configured
 ├── admin/
 │   ├── admin.html          # Administration panel: manage menu items
 │   ├── edit.html           # Edit an existing menu item
@@ -48,17 +50,17 @@ This project is a website for a pizzeria, where customers can view the menu of p
 
 1. Download the repository or clone the project to your local machine.
 
-2. Open the `user/index.html` file in your web browser to view the customer-facing page, or `admin/admin.html` to open the administration panel.
+2. Serve the folder (for example `python -m http.server 5174`) and open `http://localhost:5174/user/`. The page works out of the box with the built-in menu in `user/menu-local.js`; no Firebase needed. You can also open `admin/admin.html` to view the customer-facing page, or `admin/admin.html` to open the administration panel.
 
-3. Configure your own Firebase project following Firebase instructions. Obtain the configuration credentials, including the "API Key," and ensure you replace the `firebaseConfig` variable in the `config.js` file with your own credentials provided by Firebase.
+3. (Optional) To edit the menu without touching code, configure your own Firebase project following Firebase instructions. Obtain the configuration credentials, including the "API Key," and ensure you replace the `firebaseConfig` variable in the `config.js` file with your own credentials provided by Firebase.
 
 4. Create a Cloud Firestore database in Firebase with the necessary collections for pizza and beverage menus and the Mission, Vision, and Values section.
 
-5. Store pizza and beverage images in Firebase Storage and update the image paths in `user/index.html` to suit your specific needs.
+5. Store pizza and beverage images in Firebase Storage and set each item's `imagen` field to its URL.
 
 ## Additional Notes 📝
 
-- The page uses Google Analytics to track and analyze user behavior. Make sure to replace `UA-YOUR-TRACKING-CODE` with your own tracking code.
+- Business data (WhatsApp number, hours) lives at the top of `user/app.js`; address and phone also appear in `user/index.html`.
 
 - Remember to keep your Firebase credentials and other sensitive data secure. Avoid sharing confidential information in public spaces.
 
