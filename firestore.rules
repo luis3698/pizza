@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Un documento en /admins/{uid} convierte a ese usuario en administrador.
+    function esAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;               // se crean a mano desde la consola de Firebase
+    }
+
+    // Carta y promociones: las ve cualquiera, solo las edita un administrador.
+    match /menu-pizzas/{id}   { allow read: if true; allow write: if esAdmin(); }
+    match /menu-bebidas/{id}  { allow read: if true; allow write: if esAdmin(); }
+    match /promociones/{id}   { allow read: if true; allow write: if esAdmin(); }
+    match /mision-vision-valores/{id} { allow read: if true; allow write: if esAdmin(); }
+
+    // Reseñas: cualquiera puede enviar una (queda sin publicar); solo se leen las aprobadas.
+    match /resenas/{id} {
+      allow read: if resource.data.aprobada == true || esAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nombre', 'estrellas', 'comentario', 'aprobada', 'creada'])
+                    && request.resource.data.aprobada == false
+                    && request.resource.data.nombre is string && request.resource.data.nombre.size() >= 2 && request.resource.data.nombre.size() <= 40
+                    && request.resource.data.estrellas is int && request.resource.data.estrellas >= 1 && request.resource.data.estrellas <= 5
+                    && request.resource.data.comentario is string && request.resource.data.comentario.size() >= 10 && request.resource.data.comentario.size() <= 300
+                    && request.resource.data.creada == request.time;
+      allow update, delete: if esAdmin();
+    }
+
+    match /{documento=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,46 @@
+@media (max-width: 1000px) {
+  .carta--fotos { grid-template-columns: repeat(2, 1fr); }
+  .pie__rejilla { grid-template-columns: 1fr 1fr; }
+  .galeria li:nth-last-child(-n+2) { grid-column: span 1; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); }
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .portada { grid-template-columns: 1fr; padding-top: 1.5rem; gap: 2rem; }
+  .portada__imagen { order: -1; }
+  .horno-vitrina { width: min(78%, 360px); }
+  .carta { grid-template-columns: 1fr; }
+  .pilares { grid-template-columns: 1fr; gap: 1.75rem; }
+  .visita, .resenas { grid-template-columns: 1fr; }
+  .promos { grid-template-columns: 1fr; }
+  .menu-btn { display: grid; }
+  .navegacion {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    padding: .5rem 1.25rem 1rem; background: var(--fondo); border-bottom: 1px solid var(--linea);
+  }
+  .navegacion--abierta { display: flex; }
+  .navegacion a { padding: .85rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--linea); background: none; }
+  .flotante { display: grid; }
+  .seccion { padding-block: 3.25rem; }
+}
+@media (max-width: 640px) {
+  .carta--fotos { grid-template-columns: 1fr; }
+  .galeria { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }
+  .galeria li:first-child { grid-column: span 2; grid-row: span 1; }
+  .galeria li:nth-last-child(-n+2) { grid-column: span 1; }
+  .rejilla { grid-template-columns: 1fr; }
+  .promo { grid-template-columns: 1fr; }
+  .promo__foto img { aspect-ratio: 16 / 9; height: auto; }
+  .pie__rejilla { grid-template-columns: 1fr; }
+  .formulario { padding: 1.15rem; }
+  .dialogo--lateral { border-radius: 0; }
+}
+@media (max-width: 480px) {
+  .carta__mini { width: 68px; height: 68px; }
+  .marca span { font-size: 1.15rem; }
+  .acciones { gap: .4rem; }
+  .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (hover: none) {
+  .boton:hover, .flotante:hover, .mas:hover { transform: none; }
+}

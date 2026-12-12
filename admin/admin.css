@@ -1,0 +1,28 @@
+.admin__principal { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 5rem; display: grid; gap: 1.5rem; }
+.admin__usuario { color: var(--texto-suave); font-size: .92rem; }
+.tarjeta { padding: 1.5rem; border: 1px solid var(--linea); border-radius: 18px; background: var(--superficie); display: grid; gap: 1rem; align-content: start; }
+.tarjeta h1 { font-size: 1.9rem; }
+.tarjeta--login { max-width: 26rem; margin: 3rem auto; width: 100%; }
+.tarjeta--login form { display: grid; gap: 1rem; }
+.tarjeta code { padding: .1rem .4rem; border-radius: 6px; background: var(--superficie-2); word-break: break-all; }
+.admin__cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+#panel { display: grid; gap: 1.25rem; }
+.tabla-caja { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; min-width: 640px; }
+.tabla th, .tabla td { padding: .7rem .6rem; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: middle; }
+.tabla th { color: var(--texto-suave); font-weight: 600; font-size: .9rem; }
+.tabla img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; display: block; background: var(--superficie-2); }
+.tabla .acc { display: flex; gap: .75rem; justify-content: flex-end; }
+.tabla input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--acento); }
+.rejilla--2 { grid-template-columns: 1fr 1fr; }
+#i-previa { border-radius: 10px; object-fit: cover; max-width: 100%; height: auto; }
+details > summary { cursor: pointer; font-weight: 600; margin-bottom: .75rem; }
+.resenas-admin { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.resenas-admin li { padding: 1rem; border: 1px solid var(--linea); border-radius: 12px; display: grid; gap: .4rem; }
+.resenas-admin .meta { color: var(--texto-suave); font-size: .92rem; }
+.resenas-admin .acc { display: flex; gap: 1rem; }
+.estado-chip { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: var(--superficie-2); }
+.estado-chip--ok { background: color-mix(in srgb, var(--albahaca) 25%, transparent); }
+.aviso-admin { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); margin: 0; padding: .75rem 1.25rem; border-radius: 999px; background: var(--texto); color: var(--fondo); font-weight: 600; z-index: 90; }
+.aviso-admin.aviso-admin--mal { background: var(--error); color: #1a0e05; }
+@media (max-width: 640px) { .rejilla--2 { grid-template-columns: 1fr; } }

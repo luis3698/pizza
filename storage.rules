@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function esAdmin() {
+      return request.auth != null && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+    match /menu/{archivo} {
+      allow read: if true;
+      allow write: if esAdmin() && request.resource.size < 3 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if esAdmin();
+    }
+    match /{otro=**} { allow read, write: if false; }
+  }
+}

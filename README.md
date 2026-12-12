@@ -1,86 +1,53 @@
-# Pizzeria - Website 🍕🍹🍽️
+# Pizzería
 
-This project is a website for a pizzeria, where customers can view the menu of pizzas and beverages 🍕🍹, learn about the location and opening hours 🗺️⏰, and get information about the pizzeria's mission, vision, and values 🚀.
+Sitio web de una pizzería artesanal: carta, promociones, carrito de pedidos que se envían por WhatsApp, reservas, reseñas, galería y panel de administración. Sitio estático (sin framework), publicado con GitHub Pages.
 
-## Key Features 🎯
+**En vivo:** https://luis3698.github.io/pizza/
 
-- **Pizza and Beverage Menu**: Users can explore the available pizza and beverage menu at the pizzeria. Each menu item displays an image, name, description, and price 💰.
+## Qué incluye
 
-- **Location and Contact**: The pizzeria's location is showcased on a Google Maps map along with the address and contact phone number ☎️. Customers can also communicate via WhatsApp with just one click 📲.
+- Pedido completo: varias pizzas con cantidades, tamaño, adicionales, domicilio por zona, nombre y dirección. El pedido se envía como mensaje de WhatsApp.
+- Bloqueo de pedidos fuera del horario (zona horaria de Bogotá) y botón de repetir el último pedido.
+- Carta con filtros (Favorita, Nueva, Picante, Vegetariana), búsqueda, promociones y combos.
+- Reservas de mesa por WhatsApp, galería con visor, reseñas con moderación.
+- Español e inglés, tema oscuro y claro, instalable como app (PWA) y con modo sin conexión.
+- Imágenes AVIF/WebP responsivas, fuentes propias, CSP estricta, enlaces externos con `noopener noreferrer`.
+- Panel `/admin/` con inicio de sesión real (Firebase Auth) para editar la carta, subir fotos, ordenar, marcar agotados y moderar reseñas.
 
-- **Dark Mode**: A "Dark Mode" button is implemented to allow users to switch between light and dark appearances based on their preferences 🌙.
+## Datos de ejemplo que debes reemplazar
 
-- **Mission, Vision, and Values**: The pizzeria shares its mission, vision, and values in a dedicated section for customers to better understand the company's philosophy 🌟.
+En `negocio.js`: dirección, correo, redes sociales, zonas y costos de domicilio, tamaños, adicionales y horarios. En `menu-local.js`: carta y promociones de muestra (con Firebase se editan desde el panel). Mientras `mapa` esté vacío en `negocio.js`, no se muestra mapa ni «Cómo llegar»; escribe la dirección real para activarlos. Las reseñas nunca son inventadas: solo aparecen las aprobadas en Firebase.
 
-- **Real-Time Updates**: The menus and the Mission, Vision, and Values section are automatically updated in real-time using Firebase Cloud Firestore ⚡️. This allows the page administrator to modify menu items and other relevant information from a Firebase control panel.
+## Desarrollo
 
-- **Image Storage**: Firebase Storage is used to store pizza and beverage images, enabling high-quality image loading and display on the page 🖼️.
-
-## Technologies Used 🛠️
-
-- **HTML**: The basic structure of the webpage is implemented using HTML.
-
-- **CSS and Bootstrap**: CSS is used for styling the page, and Bootstrap is employed to enhance appearance and responsiveness.
-
-- **JavaScript, Firebase Firestore, and Storage**: JavaScript handles dynamic functionality, and Firebase Firestore is used as the database to store and update menu items and company information in real-time. Firebase Storage is used to store and retrieve pizza and beverage images.
-
-## Project Structure 📁
-
-```
-.
-├── user/
-│   ├── index.html          # Customer-facing page: menu, hours, location, WhatsApp order
-│   ├── styles.css          # Design system with two themes (oven / flour)
-│   ├── app.js              # Menu rendering, tabs, open/closed status, WhatsApp link, theme
-│   └── menu-local.js       # Built-in menu used when Firebase is not configured
-├── admin/
-│   ├── admin.html          # Administration panel: manage menu items
-│   ├── edit.html           # Edit an existing menu item
-│   ├── stylesAdmin.css     # Styles for the administration panel
-│   └── stylesEdit.css      # Styles for the edit screen
-├── img/                    # Local images used by the site
-└── config.js               # Firebase configuration (Firestore and Storage)
+```bash
+npm install
+npm run build   # genera assets/app.min.js y assets/app.min.css y actualiza ?v= en los HTML
+npm run serve   # servidor local
 ```
 
-> The site has **two entry points**: `user/index.html` for customers and
-> `admin/admin.html` for the administrator, who can add and edit menu items
-> without touching any code.
+Edita siempre `src/` (`src/js`, `src/css`), `negocio.js` y `menu-local.js`. Los archivos de `assets/` se generan y se suben al repositorio.
 
-## Installation and Setup 🚀
+## Firebase (carta editable, reseñas y panel)
 
-1. Download the repository or clone the project to your local machine.
+Sin Firebase el sitio funciona con `menu-local.js`. Para activarlo:
 
-2. Serve the folder (for example `python -m http.server 5174`) and open `http://localhost:5174/user/`. The page works out of the box with the built-in menu in `user/menu-local.js`; no Firebase needed. You can also open `admin/admin.html` to view the customer-facing page, or `admin/admin.html` to open the administration panel.
+1. Crea un proyecto en Firebase, activa **Firestore**, **Authentication** (correo y contraseña) y **Storage**.
+2. Pega los datos web de tu proyecto en `config.js` (reemplaza los valores `TU_*`).
+3. Publica las reglas del repositorio: `firebase deploy --only firestore:rules,storage` (usa `firestore.rules`, `storage.rules`, `firebase.json`).
+4. Crea tu usuario en Authentication y, en Firestore, un documento en la colección `admins` cuyo **ID sea el UID de ese usuario**. Sin ese documento el panel no te deja editar.
+5. Entra a `/admin/`.
 
-3. (Optional) To edit the menu without touching code, configure your own Firebase project following Firebase instructions. Obtain the configuration credentials, including the "API Key," and ensure you replace the `firebaseConfig` variable in the `config.js` file with your own credentials provided by Firebase.
+**Restringe la API key** (obligatorio por seguridad): en Google Cloud Console → APIs y servicios → Credenciales → tu clave de navegador → «Restricciones de sitios web» y agrega `https://luis3698.github.io/*` (y tu dominio propio si lo tienes). Las reglas de Firestore y Storage son las que protegen los datos; la clave de Firebase no es un secreto.
 
-4. Create a Cloud Firestore database in Firebase with the necessary collections for pizza and beverage menus and the Mission, Vision, and Values section.
+## Despliegue
 
-5. Store pizza and beverage images in Firebase Storage and set each item's `imagen` field to its URL.
+GitHub Pages desde la rama `main`, carpeta raíz. Tras `npm run build`, haz commit y push; en un minuto aparece publicado.
 
-## Additional Notes 📝
+## Créditos de imágenes
 
-- Business data (WhatsApp number, hours) lives at the top of `user/app.js`; address and phone also appear in `user/index.html`.
+Fotografías de [Unsplash](https://unsplash.com/license): Husien Bisky (portada), Aurélien Lemasson-Théobald (Margarita), Ellie. J (Hawaiana), Artem Mihailov (Cuatro quesos), Ryan Concepcion (Pollo y champiñones), Will Ma (Carnes), Laura Chouette (limonada), y en la galería Ivan Torres, Chad Montano, amirali mirhashemian, georgia z, Tetiana Shadrina y Francesca Hotchin.
 
-- Remember to keep your Firebase credentials and other sensitive data secure. Avoid sharing confidential information in public spaces.
+## Licencia
 
-## Contribution 🤝
-
-If you wish to contribute to this project or report issues, you can do so by submitting a Pull Request or opening an Issue in the repository.
-
-## License ⚖️
-
-This project is licensed under the MIT License. You can refer to the `LICENSE` file for more details.
-
----
-
-## Author 👨‍💻
-
-**Luis Gerardo Mancilla** — Systems Engineer
-[Portfolio](https://luis3698.github.io/responsive-personal-portfolio/) ·
-[LinkedIn](https://www.linkedin.com/in/luis-mancilla-750327374/) ·
-[GitHub](https://github.com/luis3698)
-
-## Créditos
-
-- Foto de la pizza del inicio: [Husien Bisky](https://unsplash.com/@husien_bisky1) en [Unsplash](https://unsplash.com/photos/a-whole-pepperoni-pizza-on-a-dark-background-fHX9cScxh4o), bajo la [Licencia de Unsplash](https://unsplash.com/license).
+Ver `LICENSE`.

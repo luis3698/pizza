@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self'; img-src 'self' data: https://firebasestorage.googleapis.com https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://www.google.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Pizzería · Pizza al horno de piedra, a domicilio</title>
-  <meta name="description" content="Pizzas artesanales con masa de 48 horas, ingredientes frescos y horno de piedra. Mira la carta, el horario y pide por WhatsApp.">
+  <meta name="description" content="Pizzas artesanales con masa de 48 horas, ingredientes frescos y horno de piedra. Arma tu pedido en línea, reserva mesa y envíalo por WhatsApp.">
   <meta name="theme-color" content="#17120f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pizzería · Pizza al horno de piedra, a domicilio">
-  <meta property="og:description" content="Masa de 48 horas, ingredientes frescos y horno de piedra. Pide por WhatsApp.">
-  <meta property="og:image" content="https://luis3698.github.io/pizza/img/pizza-hero.webp">
+  <meta property="og:description" content="Masa de 48 horas, ingredientes frescos y horno de piedra. Arma tu pedido y envíalo por WhatsApp.">
+  <meta property="og:image" content="https://luis3698.github.io/pizza/img/pizza-hero-1100.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
-
-  <script>
-    /* Aplica el tema guardado antes de pintar, para evitar el parpadeo. */
-    try { var t = localStorage.getItem('pizzeria-tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-  </script>
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" href="img/pizza-hero-560.avif" imagesrcset="img/pizza-hero-560.avif 560w, img/pizza-hero-1100.avif 1100w" imagesizes="(max-width: 900px) 70vw, 500px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/app.min.css?v=5c90389c">
+  <script src="assets/tema-init.js"></script>
 
   <script type="application/ld+json">
   {
@@ -38,23 +38,35 @@
   </script>
 </head>
 <body>
-  <a class="saltar" href="#carta">Ir a la carta</a>
+  <a class="saltar" href="#carta" data-i18n="saltar">Ir a la carta</a>
 
   <header class="barra" id="barra">
-    <a class="marca" href="#inicio" aria-label="Pizzería, inicio">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#e8a44a"/><circle cx="16" cy="16" r="11" fill="#c8321e"/><circle cx="11" cy="12" r="2.4" fill="#f3d9a4"/><circle cx="20" cy="14" r="2.4" fill="#f3d9a4"/><circle cx="15" cy="21" r="2.4" fill="#f3d9a4"/></svg>
+    <a class="marca" href="#inicio" data-i18n-attr="aria-label:marca_aria" aria-label="Pizzería, inicio">
+      <img src="img/logo.svg" width="36" height="36" alt="">
       <span>Pizzería</span>
     </a>
-    <nav class="navegacion" aria-label="Principal">
-      <a href="#carta">Carta</a>
-      <a href="#horno">El horno</a>
-      <a href="#visitanos">Visítanos</a>
+    <nav class="navegacion" id="nav" data-i18n-attr="aria-label:nav_aria" aria-label="Principal">
+      <a href="#carta" data-i18n="nav_carta">Carta</a>
+      <a href="#promos" data-i18n="nav_promos">Promociones</a>
+      <a href="#galeria" data-i18n="nav_galeria">Galería</a>
+      <a href="#horno" data-i18n="nav_horno">El horno</a>
+      <a href="#reservas" data-i18n="nav_reservas">Reservas</a>
+      <a href="#visitanos" data-i18n="nav_visitanos">Visítanos</a>
     </nav>
     <div class="acciones">
-      <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema oscuro y claro">
+      <button class="icono-btn idioma" id="idioma" type="button" data-i18n-attr="aria-label:idioma_aria" aria-label="EN: cambiar a inglés" lang="en">EN</button>
+      <button class="icono-btn tema" id="tema" type="button" data-i18n-attr="aria-label:tema_aria" aria-label="Cambiar entre tema oscuro y claro">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.3A5.5 5.5 0 0 1 13.3 3.1C12.9 3 12.5 3 12 3z"/></svg>
       </button>
-      <a class="boton boton--pequeno" data-whatsapp href="#visitanos">Pedir</a>
+      <button class="boton boton--pequeno" id="abrir-pedido" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 7h13l-1.5 8.5a2 2 0 0 1-2 1.5H9.5a2 2 0 0 1-2-1.6L5.8 4H3M10 21h.01M17 21h.01"/></svg>
+        <span class="rotulo" data-i18n="mi_pedido">Mi pedido</span>
+        <span class="contador" id="contador" aria-hidden="true">0</span>
+        <span class="solo-lectores" id="contador-sr"></span>
+      </button>
+      <button class="icono-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:menu_aria" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
@@ -62,16 +74,17 @@
     <section class="portada">
       <div class="portada__texto">
         <p class="estado" id="estado" role="status" aria-live="polite"></p>
-        <h1>Masa de 48 horas, horno a leña y a tu mesa en minutos</h1>
-        <p class="portada__sub">Pizzas artesanales hechas al momento con ingredientes frescos. Pídelas por WhatsApp para recoger o a domicilio.</p>
+        <h1 data-i18n="h1">Masa de 48 horas, horno a leña y a tu mesa en minutos</h1>
+        <p class="portada__sub" data-i18n="sub">Pizzas artesanales hechas al momento con ingredientes frescos. Arma tu pedido aquí y envíalo por WhatsApp para recoger o a domicilio.</p>
         <div class="portada__botones">
-          <a class="boton" data-whatsapp href="#visitanos">Pedir por WhatsApp</a>
-          <a class="boton boton--contorno" href="#carta">Ver la carta</a>
+          <a class="boton" href="#carta" data-i18n="cta_pedir">Hacer mi pedido</a>
+          <a class="boton boton--contorno" href="#promos" data-i18n="cta_promos">Ver promociones</a>
         </div>
+        <button class="enlace-boton" id="repetir-hero" type="button" hidden></button>
         <dl class="datos">
-          <div><dt>Domicilio</dt><dd>Gratis en tu zona</dd></div>
-          <div><dt>Preparación</dt><dd>20 a 30 min</dd></div>
-          <div><dt>Pago</dt><dd>Efectivo o transferencia</dd></div>
+          <div><dt data-i18n="dato_dom">Domicilio</dt><dd data-i18n="dato_dom_v">Gratis en tu zona</dd></div>
+          <div><dt data-i18n="dato_prep">Preparación</dt><dd data-i18n="dato_prep_v">20 a 30 min</dd></div>
+          <div><dt data-i18n="dato_pago">Pago</dt><dd data-i18n="dato_pago_v">Efectivo o transferencia</dd></div>
         </dl>
       </div>
 
@@ -80,26 +93,42 @@
           <span class="horno-vitrina__brasa"></span>
           <div class="horno-vitrina__giro">
             <picture>
-              <source media="(max-width: 600px)" srcset="img/pizza-hero-560.webp">
-              <img class="horno-vitrina__pizza" src="img/pizza-hero.webp" width="1100" height="1100" alt="Pizza de pepperoni recién salida del horno sobre una tabla de madera" fetchpriority="high" decoding="async">
+              <source type="image/avif" srcset="img/pizza-hero-560.avif 560w, img/pizza-hero-1100.avif 1100w" sizes="(max-width: 900px) 70vw, 500px">
+              <img class="horno-vitrina__pizza" src="img/pizza-hero-1100.webp" srcset="img/pizza-hero-560.webp 560w, img/pizza-hero-1100.webp 1100w" sizes="(max-width: 900px) 70vw, 500px" width="1100" height="1100" alt="" fetchpriority="high" decoding="async">
             </picture>
           </div>
           <span class="horno-vitrina__luz"></span>
-          <figcaption class="solo-lectores">Pizza de pepperoni al horno de leña</figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="seccion" id="promos" aria-labelledby="t-promos" hidden>
+      <header class="seccion__cab revela">
+        <h2 id="t-promos" data-i18n="promos_t">Promociones y combos</h2>
+        <p data-i18n="promos_p">Ahorra pidiendo en combo. Se agregan a tu pedido con un toque.</p>
+      </header>
+      <ul class="promos" id="promos-lista"></ul>
+    </section>
+
     <section class="seccion" id="carta" aria-labelledby="t-carta">
-      <header class="seccion__cab">
-        <h2 id="t-carta">La carta</h2>
-        <p>Todas nuestras pizzas son medianas (8 porciones). Si quieres cambiar un ingrediente, dínoslo al pedir.</p>
+      <header class="seccion__cab revela">
+        <h2 id="t-carta" data-i18n="carta_t">La carta</h2>
+        <p data-i18n="carta_p">El precio de cada pizza es el de la mediana (8 porciones). Al agregarla eliges tamaño y adicionales.</p>
       </header>
 
-      <div class="pestanas" role="tablist" aria-label="Categorías de la carta">
-        <button role="tab" id="tab-pizzas" aria-controls="panel-pizzas" aria-selected="true" type="button">Pizzas</button>
-        <button role="tab" id="tab-bebidas" aria-controls="panel-bebidas" aria-selected="false" type="button" tabindex="-1">Bebidas</button>
+      <div class="herramientas revela">
+        <div class="pestanas" role="tablist" data-i18n-attr="aria-label:tabs_aria" aria-label="Categorías de la carta">
+          <button role="tab" id="tab-pizzas" aria-controls="panel-pizzas" aria-selected="true" type="button" data-i18n="tab_pizzas">Pizzas</button>
+          <button role="tab" id="tab-bebidas" aria-controls="panel-bebidas" aria-selected="false" type="button" tabindex="-1" data-i18n="tab_bebidas">Bebidas</button>
+        </div>
+        <div class="buscador">
+          <label class="solo-lectores" for="buscar" data-i18n="buscar_l">Buscar en la carta</label>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/></svg>
+          <input type="search" id="buscar" maxlength="40" autocomplete="off" placeholder="Buscar pizza o bebida" data-i18n-attr="placeholder:buscar_ph">
+        </div>
       </div>
+      <div class="filtros" id="filtros" role="group" data-i18n-attr="aria-label:filtros_aria" aria-label="Filtrar pizzas" hidden></div>
+      <p class="solo-lectores" id="resultados" role="status" aria-live="polite"></p>
 
       <div class="panel" id="panel-pizzas" role="tabpanel" aria-labelledby="tab-pizzas">
         <ul class="carta carta--fotos" id="menu-pizzas-container"></ul>
@@ -109,79 +138,267 @@
       </div>
     </section>
 
-    <section class="seccion seccion--horno" id="horno" aria-labelledby="t-horno">
-      <header class="seccion__cab">
-        <h2 id="t-horno">Lo que hace distinta nuestra pizza</h2>
+    <section class="seccion" id="galeria" aria-labelledby="t-galeria">
+      <header class="seccion__cab revela">
+        <h2 id="t-galeria" data-i18n="gal_t">Galería</h2>
+        <p data-i18n="gal_p">Un vistazo a lo que sale de nuestro horno.</p>
       </header>
-      <div class="pilares">
+      <ul class="galeria" id="galeria-lista"></ul>
+    </section>
+
+    <section class="seccion seccion--horno" id="horno" aria-labelledby="t-horno">
+      <header class="seccion__cab revela">
+        <h2 id="t-horno" data-i18n="horno_t">Lo que hace distinta nuestra pizza</h2>
+      </header>
+      <div class="pilares revela">
         <article>
-          <h3>Misión</h3>
-          <p id="mision-texto">Crear y ofrecer las mejores pizzas, utilizando ingredientes frescos y de alta calidad, combinados con técnicas artesanales y recetas tradicionales, para satisfacer los gustos y necesidades de nuestros clientes.</p>
+          <h3 data-i18n="mision">Misión</h3>
+          <p id="mision-texto" data-i18n="mision_t">Crear y ofrecer las mejores pizzas, utilizando ingredientes frescos y de alta calidad, combinados con técnicas artesanales y recetas tradicionales, para satisfacer los gustos y necesidades de nuestros clientes.</p>
         </article>
         <article>
-          <h3>Visión</h3>
-          <p id="vision-texto">Ser la pizzería de referencia en la región, reconocida por la calidad de sus productos y la excelencia en el servicio, con una experiencia única para cada cliente.</p>
+          <h3 data-i18n="vision">Visión</h3>
+          <p id="vision-texto" data-i18n="vision_t">Ser la pizzería de referencia en la región, reconocida por la calidad de sus productos y la excelencia en el servicio, con una experiencia única para cada cliente.</p>
         </article>
         <article>
-          <h3>Valores</h3>
-          <p id="valores-texto">Calidad: ingredientes frescos y de primera en cada porción. Pasión: perfeccionamos nuestras recetas y técnicas todos los días.</p>
+          <h3 data-i18n="valores">Valores</h3>
+          <p id="valores-texto" data-i18n="valores_t">Calidad: ingredientes frescos y de primera en cada porción. Pasión: perfeccionamos nuestras recetas y técnicas todos los días.</p>
         </article>
       </div>
     </section>
 
-    <section class="seccion" id="visitanos" aria-labelledby="t-visita">
-      <header class="seccion__cab">
-        <h2 id="t-visita">Visítanos o pide por WhatsApp</h2>
+    <section class="seccion" id="resenas" aria-labelledby="t-resenas">
+      <header class="seccion__cab revela">
+        <h2 id="t-resenas" data-i18n="res_t">Lo que dicen nuestros clientes</h2>
+        <p id="resenas-resumen" data-i18n="res_p">Tu opinión nos ayuda a mejorar.</p>
       </header>
-      <div class="visita">
+      <div class="resenas revela">
+        <ul class="resenas__lista" id="resenas-lista"></ul>
+        <form class="formulario" id="form-resena" novalidate>
+          <h3 data-i18n="res_form_t">Deja tu reseña</h3>
+          <div class="campo">
+            <label for="res-nombre" data-i18n="f_nombre">Tu nombre</label>
+            <input id="res-nombre" name="nombre" type="text" maxlength="40" autocomplete="given-name" required aria-describedby="err-res-nombre">
+            <p class="error" id="err-res-nombre" hidden></p>
+          </div>
+          <fieldset class="campo estrellas" aria-describedby="err-res-estrellas">
+            <legend data-i18n="res_calif">Calificación</legend>
+            <div class="estrellas__fila" id="res-estrellas"></div>
+            <p class="error" id="err-res-estrellas" hidden></p>
+          </fieldset>
+          <div class="campo">
+            <label for="res-texto" data-i18n="res_coment">Tu comentario</label>
+            <textarea id="res-texto" name="texto" rows="4" maxlength="300" required aria-describedby="err-res-texto"></textarea>
+            <p class="error" id="err-res-texto" hidden></p>
+          </div>
+          <input type="text" id="res-web" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="boton" type="submit" data-i18n="res_enviar">Enviar reseña</button>
+          <p class="nota" id="res-estado" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion" id="reservas" aria-labelledby="t-reservas">
+      <header class="seccion__cab revela">
+        <h2 id="t-reservas" data-i18n="rsv_t">Reserva tu mesa</h2>
+        <p data-i18n="rsv_p">Elige día y hora y te escribimos por WhatsApp para confirmarla.</p>
+      </header>
+      <form class="formulario formulario--ancho revela" id="form-reserva" novalidate>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="rsv-nombre" data-i18n="f_nombre">Tu nombre</label>
+            <input id="rsv-nombre" type="text" maxlength="60" autocomplete="name" required aria-describedby="err-rsv-nombre">
+            <p class="error" id="err-rsv-nombre" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="rsv-personas" data-i18n="rsv_personas">Personas</label>
+            <input id="rsv-personas" type="number" min="1" max="12" value="2" inputmode="numeric" required aria-describedby="err-rsv-personas">
+            <p class="error" id="err-rsv-personas" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="rsv-fecha" data-i18n="rsv_fecha">Fecha</label>
+            <input id="rsv-fecha" type="date" required aria-describedby="err-rsv-fecha">
+            <p class="error" id="err-rsv-fecha" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="rsv-hora" data-i18n="rsv_hora">Hora</label>
+            <select id="rsv-hora" required aria-describedby="err-rsv-hora"></select>
+            <p class="error" id="err-rsv-hora" hidden></p>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="rsv-notas" data-i18n="rsv_notas">Notas (opcional)</label>
+          <textarea id="rsv-notas" rows="2" maxlength="200" placeholder="Cumpleaños, silla para bebé, etc." data-i18n-attr="placeholder:rsv_notas_ph"></textarea>
+        </div>
+        <button class="boton" type="submit" data-i18n="rsv_enviar">Solicitar reserva por WhatsApp</button>
+        <p class="nota" id="rsv-estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="seccion" id="visitanos" aria-labelledby="t-visita">
+      <header class="seccion__cab revela">
+        <h2 id="t-visita" data-i18n="vis_t">Visítanos o escríbenos</h2>
+      </header>
+      <div class="visita revela">
         <div class="visita__datos">
-          <h3>Dónde estamos</h3>
-          <address>
+          <h3 data-i18n="vis_donde">Dónde estamos</h3>
+          <address id="direccion">
             Av. Principal 123<br>
             Ciudad<br>
             <a href="tel:+573205574749">+57 320 557 4749</a><br>
             <a href="mailto:info@pizzeria.com">info@pizzeria.com</a>
           </address>
 
-          <h3>Horario</h3>
+          <h3 data-i18n="vis_horario">Horario</h3>
           <table class="horario">
-            <caption class="solo-lectores">Horario de atención</caption>
+            <caption class="solo-lectores" data-i18n="vis_horario_c">Horario de atención</caption>
             <tbody>
-              <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>11:00 a. m. a 10:00 p. m.</td></tr>
-              <tr data-dias="0,6"><th scope="row">Sábados y domingos</th><td>12:00 m. a 9:00 p. m.</td></tr>
+              <tr data-dias="1,2,3,4,5"><th scope="row" data-i18n="h_lv">Lunes a viernes</th><td data-hora="1">11:00 a. m. a 10:00 p. m.</td></tr>
+              <tr data-dias="0,6"><th scope="row" data-i18n="h_sd">Sábados y domingos</th><td data-hora="0">12:00 m. a 9:00 p. m.</td></tr>
             </tbody>
           </table>
 
           <div class="visita__botones">
-            <a class="boton" data-whatsapp href="#visitanos">Pedir por WhatsApp</a>
-            <a class="boton boton--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=6.533843,-73.173672" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="boton" data-whatsapp href="#visitanos" data-i18n="vis_wa">Escríbenos por WhatsApp</a>
+            <a class="boton boton--contorno" id="como-llegar" href="#visitanos" target="_blank" rel="noopener noreferrer" hidden data-i18n="vis_llegar">Cómo llegar</a>
           </div>
-          <p class="nota">Al abrir WhatsApp ya tendrás un mensaje listo; solo agrega tu pedido y tu dirección.</p>
         </div>
 
-        <div class="visita__mapa">
-          <iframe title="Mapa de la ubicación de la pizzería" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0.001442240725888694!2d-73.173672!3d6.533843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30384d82e071a9%3A0x5c10134102e1f48a!2sUbicaci%C3%B3n%20Espec%C3%ADfica!5e0!3m2!1ses!2sco!4v1626411631147!5m2!1ses!2sco"></iframe>
+        <div class="visita__lado">
+          <figure class="visita__foto" id="visita-foto">
+            <picture>
+              <source type="image/avif" srcset="img/galeria/g1-600.avif 600w, img/galeria/g1-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 560px">
+              <img src="img/galeria/g1-1200.webp" srcset="img/galeria/g1-600.webp 600w, img/galeria/g1-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="Pizza margarita recién horneada con tomates cherry y romero" data-i18n-attr="alt:vis_foto_alt">
+            </picture>
+          </figure>
+          <div class="visita__mapa" id="visita-mapa" hidden>
+            <button class="boton boton--contorno" id="cargar-mapa" type="button" data-i18n="vis_ver_mapa">Ver el mapa</button>
+            <p class="nota" data-i18n="vis_mapa_nota">Al cargar el mapa se conectará con Google Maps.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="pie">
-    <p>© <span id="anio">2026</span> Pizzería. Todos los derechos reservados.</p>
-    <nav aria-label="Redes sociales">
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.twitter.com/" target="_blank" rel="noopener">X</a>
-    </nav>
+    <div class="pie__rejilla">
+      <div class="pie__marca">
+        <a class="marca" href="#inicio" data-i18n-attr="aria-label:marca_aria" aria-label="Pizzería, inicio">
+          <img src="img/logo.svg" width="36" height="36" alt="">
+          <span>Pizzería</span>
+        </a>
+        <p data-i18n="pie_lema">Masa de 48 horas, horno a leña y hecha al momento.</p>
+      </div>
+      <nav class="pie__col" data-i18n-attr="aria-label:pie_nav_aria" aria-label="Secciones">
+        <h2 data-i18n="pie_explora">Explora</h2>
+        <a href="#carta" data-i18n="nav_carta">Carta</a>
+        <a href="#promos" data-i18n="nav_promos">Promociones</a>
+        <a href="#reservas" data-i18n="nav_reservas">Reservas</a>
+        <a href="#visitanos" data-i18n="nav_visitanos">Visítanos</a>
+      </nav>
+      <div class="pie__col">
+        <h2 data-i18n="pie_horario">Horario</h2>
+        <p id="pie-horario">Lunes a viernes: 11:00 a. m. a 10:00 p. m.<br>Sábados y domingos: 12:00 m. a 9:00 p. m.</p>
+      </div>
+      <nav class="pie__col" id="pie-redes" data-i18n-attr="aria-label:redes_aria" aria-label="Redes sociales" hidden>
+        <h2 data-i18n="pie_redes">Síguenos</h2>
+      </nav>
+    </div>
+    <div class="pie__legal">
+      <p>© <span id="anio">2026</span> Pizzería. <span data-i18n="pie_derechos">Todos los derechos reservados.</span></p>
+      <p><a href="legal.html#aviso" data-i18n="pie_aviso">Aviso legal</a> · <a href="legal.html#privacidad" data-i18n="pie_priv">Privacidad</a></p>
+    </div>
   </footer>
 
-  <a class="flotante" data-whatsapp href="#visitanos" aria-label="Pedir por WhatsApp">
+  <a class="flotante" data-whatsapp href="#visitanos" data-i18n-attr="aria-label:flot_aria" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
   </a>
 
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <dialog class="dialogo" id="dlg-producto" aria-labelledby="t-producto">
+    <div class="dialogo__cab">
+      <h2 id="t-producto"></h2>
+      <button class="cerrar" type="button" data-cerrar data-i18n-attr="aria-label:cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <form class="dialogo__cuerpo" id="form-producto" novalidate></form>
+  </dialog>
+
+  <dialog class="dialogo dialogo--lateral" id="dlg-pedido" aria-labelledby="t-pedido">
+    <div class="dialogo__cab">
+      <h2 id="t-pedido" data-i18n="ped_t">Tu pedido</h2>
+      <button class="cerrar" type="button" data-cerrar data-i18n-attr="aria-label:cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p class="alerta" id="pedido-cerrado" role="status" hidden></p>
+      <div class="vacio" id="pedido-vacio" hidden>
+        <p data-i18n="ped_vacio">Tu pedido está vacío. Elige algo de la carta para empezar.</p>
+        <button class="boton" type="button" data-cerrar data-ir="#carta" data-i18n="ped_ver_carta">Ver la carta</button>
+        <button class="enlace-boton" id="repetir-vacio" type="button" hidden></button>
+      </div>
+      <ul class="lineas" id="pedido-lineas"></ul>
+      <form id="form-pedido" novalidate hidden>
+        <fieldset class="campo">
+          <legend data-i18n="ped_entrega">¿Cómo lo recibes?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="tipo" value="domicilio" checked><span data-i18n="ped_dom">Domicilio</span></label>
+            <label class="opcion"><input type="radio" name="tipo" value="recoger"><span data-i18n="ped_rec">Recoger en el local</span></label>
+          </div>
+        </fieldset>
+        <div class="campo" id="campo-zona">
+          <label for="ped-zona" data-i18n="ped_zona">Zona de entrega</label>
+          <select id="ped-zona" aria-describedby="err-ped-zona"></select>
+          <p class="error" id="err-ped-zona" hidden></p>
+        </div>
+        <div class="campo" id="campo-direccion">
+          <label for="ped-direccion" data-i18n="ped_dir">Dirección y barrio</label>
+          <input id="ped-direccion" type="text" maxlength="120" autocomplete="street-address" aria-describedby="err-ped-direccion">
+          <p class="error" id="err-ped-direccion" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="ped-nombre" data-i18n="f_nombre">Tu nombre</label>
+          <input id="ped-nombre" type="text" maxlength="60" autocomplete="name" required aria-describedby="err-ped-nombre">
+          <p class="error" id="err-ped-nombre" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="ped-pago" data-i18n="ped_pago">Forma de pago</label>
+          <select id="ped-pago"></select>
+        </div>
+        <div class="campo">
+          <label for="ped-notas" data-i18n="ped_notas">Notas (opcional)</label>
+          <textarea id="ped-notas" rows="2" maxlength="200" placeholder="Sin cebolla, timbre dañado, etc." data-i18n-attr="placeholder:ped_notas_ph"></textarea>
+        </div>
+
+        <dl class="totales">
+          <div><dt data-i18n="ped_subtotal">Subtotal</dt><dd id="tot-sub"></dd></div>
+          <div><dt data-i18n="ped_domicilio">Domicilio</dt><dd id="tot-dom"></dd></div>
+          <div class="totales__total"><dt data-i18n="ped_total">Total</dt><dd id="tot-total"></dd></div>
+        </dl>
+        <p class="error error--resumen" id="pedido-error" role="alert" hidden></p>
+        <button class="boton boton--ancho" id="enviar-pedido" type="submit" data-i18n="ped_enviar">Enviar pedido por WhatsApp</button>
+        <p class="nota" data-i18n="ped_nota">Se abrirá WhatsApp con tu pedido listo. Envía el mensaje para confirmarlo.</p>
+        <button class="enlace-boton enlace-boton--peligro" id="vaciar-pedido" type="button" data-i18n="ped_vaciar">Vaciar pedido</button>
+      </form>
+      <div class="vacio" id="pedido-enviado" hidden>
+        <h3 data-i18n="ped_listo_t">¡Pedido listo para enviar!</h3>
+        <p data-i18n="ped_listo_p">Abrimos WhatsApp con tu pedido. Si no se abrió, toca el botón. Tu pedido solo queda confirmado cuando envías el mensaje.</p>
+        <a class="boton" id="reabrir-wa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ped_reabrir">Abrir WhatsApp</a>
+        <button class="enlace-boton" type="button" data-cerrar data-i18n="ped_cerrar">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialogo dialogo--galeria" id="dlg-galeria" aria-label="Galería">
+    <button class="cerrar cerrar--flota" type="button" data-cerrar data-i18n-attr="aria-label:cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="nav-gal nav-gal--prev" id="gal-prev" type="button" data-i18n-attr="aria-label:gal_prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></svg></button>
+    <figure class="galeria-grande"><img id="gal-img" alt="" width="1200" height="900"><figcaption id="gal-cap" class="solo-lectores"></figcaption></figure>
+    <button class="nav-gal nav-gal--next" id="gal-next" type="button" data-i18n-attr="aria-label:gal_next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
+
+  <noscript><p class="sin-js">Para armar tu pedido necesitas activar JavaScript. Mientras tanto puedes escribirnos por WhatsApp.</p></noscript>
+
   <script src="config.js"></script>
+  <script src="negocio.js"></script>
   <script src="menu-local.js"></script>
-  <script src="app.js"></script>
+  <script src="assets/app.min.js?v=5c90389c"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+import { iniciarIdioma } from './i18n.js';
+import { iniciarUI, iniciarDialogos, revelar } from './ui.js';
+import { iniciarHorario } from './horario.js';
+import { iniciarDatos } from './datos.js';
+import { iniciarMenu } from './menu.js';
+import { iniciarCarrito, agregar } from './carrito.js';
+import { iniciarReservas } from './reservas.js';
+import { iniciarResenas } from './resenas.js';
+import { iniciarGaleria } from './galeria.js';
+
+iniciarIdioma();
+iniciarDialogos();
+iniciarUI();
+iniciarHorario();
+iniciarMenu(agregar);
+iniciarCarrito();
+iniciarReservas();
+iniciarResenas();
+iniciarGaleria();
+iniciarDatos();
+revelar(document);

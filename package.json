@@ -1,0 +1,13 @@
+{
+  "name": "pizzeria",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio de una pizzería: carta, pedido por WhatsApp, reservas y panel de administración.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/servir.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

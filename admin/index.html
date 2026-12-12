@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-theme="horno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self'; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Administración · Pizzería</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/app.min.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../assets/tema-init.js"></script>
+</head>
+<body class="admin">
+  <header class="barra barra--scroll">
+    <a class="marca" href="../" aria-label="Ver el sitio"><img src="../img/logo.svg" width="30" height="30" alt=""><span>Administración</span></a>
+    <div class="acciones">
+      <span class="admin__usuario" id="usuario" hidden></span>
+      <button class="boton boton--contorno boton--pequeno" id="salir" type="button" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main class="admin__principal">
+    <section class="tarjeta" id="sin-config" hidden>
+      <h1>Falta conectar Firebase</h1>
+      <p>Este panel guarda la carta en Firebase. Abre <code>config.js</code> en la raíz del proyecto, pega los datos de tu proyecto y vuelve a cargar esta página. Los pasos están en el README, sección «Firebase».</p>
+    </section>
+
+    <section class="tarjeta tarjeta--login" id="login" hidden>
+      <h1>Entrar</h1>
+      <form id="form-login" novalidate>
+        <div class="campo"><label for="correo">Correo</label><input id="correo" type="email" autocomplete="username" required></div>
+        <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required></div>
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <button class="boton boton--ancho" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="tarjeta" id="sin-permiso" hidden>
+      <h1>Tu cuenta no tiene permisos</h1>
+      <p>El inicio de sesión fue correcto, pero esta cuenta no es administradora. Para autorizarla, crea en Firestore un documento en la colección <code>admins</code> cuyo ID sea este código:</p>
+      <p><code id="uid"></code></p>
+    </section>
+
+    <div id="panel" hidden>
+      <div class="pestanas" role="tablist" aria-label="Secciones">
+        <button role="tab" type="button" data-sec="menu-pizzas" aria-selected="true">Pizzas</button>
+        <button role="tab" type="button" data-sec="menu-bebidas" aria-selected="false" tabindex="-1">Bebidas</button>
+        <button role="tab" type="button" data-sec="promociones" aria-selected="false" tabindex="-1">Promociones</button>
+        <button role="tab" type="button" data-sec="resenas" aria-selected="false" tabindex="-1">Reseñas</button>
+      </div>
+
+      <section class="tarjeta" id="sec-items" role="tabpanel">
+        <div class="admin__cab">
+          <h1 id="titulo-sec">Pizzas</h1>
+          <button class="boton boton--pequeno" id="nuevo" type="button">Agregar nuevo</button>
+        </div>
+        <p class="nota" id="vacio" hidden>Todavía no hay productos. Si no agregas ninguno, el sitio muestra la carta de ejemplo de <code>menu-local.js</code>.</p>
+        <div class="tabla-caja"><table class="tabla" id="tabla">
+          <thead><tr><th>Foto</th><th>Nombre</th><th>Precio</th><th>Orden</th><th>Agotado</th><th><span class="solo-lectores">Acciones</span></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
+
+      <section class="tarjeta" id="sec-resenas" role="tabpanel" hidden>
+        <div class="admin__cab"><h1>Reseñas</h1></div>
+        <p class="nota" id="vacio-res" hidden>No hay reseñas todavía.</p>
+        <ul class="resenas-admin" id="lista-resenas"></ul>
+      </section>
+    </div>
+
+    <p class="aviso-admin" id="mensaje" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <dialog class="dialogo" id="dlg-item" aria-labelledby="t-item">
+    <div class="dialogo__cab"><h2 id="t-item">Producto</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form class="dialogo__cuerpo" id="form-item" novalidate>
+      <div class="campo"><label for="i-nombre">Nombre</label><input id="i-nombre" type="text" maxlength="80" required></div>
+      <div class="campo"><label for="i-desc">Descripción</label><textarea id="i-desc" rows="2" maxlength="200"></textarea></div>
+      <div class="rejilla rejilla--2">
+        <div class="campo"><label for="i-precio">Precio (COP)</label><input id="i-precio" type="number" min="0" step="500" inputmode="numeric" required></div>
+        <div class="campo"><label for="i-orden">Orden (menor sale primero)</label><input id="i-orden" type="number" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <fieldset class="campo" id="f-etiquetas"><legend>Etiquetas</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="checkbox" name="etq" value="favorita"><span>Favorita</span></label>
+          <label class="opcion"><input type="checkbox" name="etq" value="nueva"><span>Nueva</span></label>
+          <label class="opcion"><input type="checkbox" name="etq" value="picante"><span>Picante</span></label>
+          <label class="opcion"><input type="checkbox" name="etq" value="vegetariana"><span>Vegetariana</span></label>
+        </div>
+      </fieldset>
+      <div class="campo" id="f-vigencia"><label for="i-vigencia">Vigencia (solo promociones)</label><input id="i-vigencia" type="text" maxlength="60" placeholder="Todos los días"></div>
+      <label class="opcion"><input type="checkbox" id="i-agotado"><span>Marcar como agotado</span></label>
+      <div class="campo">
+        <label for="i-imagen">Foto</label>
+        <input id="i-imagen" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="i-previa" alt="Vista previa de la foto" width="240" height="180" hidden>
+        <p class="nota">Se reduce automáticamente a 1200 px y se guarda en WebP.</p>
+      </div>
+      <details class="campo"><summary>Traducción al inglés (opcional)</summary>
+        <div class="campo"><label for="i-en-nombre">Name</label><input id="i-en-nombre" type="text" maxlength="80"></div>
+        <div class="campo"><label for="i-en-desc">Description</label><textarea id="i-en-desc" rows="2" maxlength="200"></textarea></div>
+      </details>
+      <p class="error" id="item-error" role="alert" hidden></p>
+      <button class="boton boton--ancho" id="guardar" type="submit">Guardar</button>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
