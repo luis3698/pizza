@@ -211,7 +211,7 @@ img, svg { max-width: 100%; }
 
 .horno-vitrina { position: relative; margin: 0; width: min(100%, 500px); aspect-ratio: 1; display: grid; place-items: center; perspective: 900px; }
 .horno-vitrina__brasa {
-  position: absolute; inset: -14%; border-radius: 50%; pointer-events: none;
+  position: absolute; inset: -6%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(242, 118, 27, .38), rgba(242, 118, 27, .12) 55%, transparent 72%);
   filter: blur(18px); opacity: 0; animation: brasa 1.6s .5s ease-out forwards, latir 5s 2.1s ease-in-out infinite;
 }
@@ -242,3 +242,5 @@ img, svg { max-width: 100%; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @keyframes brasa { to { opacity: 1; } }
 @keyframes latir { 50% { transform: scale(1.04); opacity: .85; } }
+
+body { overflow-x: clip; }
