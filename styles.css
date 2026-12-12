@@ -137,6 +137,14 @@ img, svg { max-width: 100%; }
 .carta__puntos { flex: 1; border-bottom: 2px dotted var(--linea); transform: translateY(-.3em); min-width: 1rem; }
 .carta__precio { font: 700 1.15rem var(--fuente-titulo); color: var(--acento); white-space: nowrap; }
 .carta__desc { margin: .25rem 0 0; color: var(--texto-suave); font-size: .98rem; max-width: 46ch; }
+.carta--fotos { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.carta .plato { display: block; padding: 0; border: 0; background: var(--superficie); border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea); transition: transform .2s ease, border-color .2s; }
+.plato:hover { transform: translateY(-4px); border-color: var(--acento); }
+.carta .plato img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; display: block; }
+.plato__vacio { aspect-ratio: 4 / 3; background: var(--superficie-2); }
+.plato__cuerpo { padding: 1rem 1.15rem 1.3rem; }
+.plato .carta__linea { justify-content: space-between; }
+.plato .carta__desc { margin-top: .35rem; }
 .carta__vacio { grid-column: 1 / -1; padding: 2rem 0; color: var(--texto-suave); }
 
 /* Pilares */
@@ -153,9 +161,10 @@ img, svg { max-width: 100%; }
 .horario th, .horario td { padding: .7rem 0; border-bottom: 1px solid var(--linea); text-align: left; font-weight: 500; }
 .horario td { text-align: right; color: var(--texto-suave); }
 .horario tr.hoy th, .horario tr.hoy td { color: var(--acento); font-weight: 600; }
+.visita__botones { display: flex; flex-wrap: wrap; gap: .75rem; }
 .nota { margin: 1rem 0 0; font-size: .95rem; color: var(--texto-suave); }
 .visita__mapa iframe { width: 100%; height: 420px; border: 1px solid var(--linea); border-radius: var(--radio); filter: grayscale(.2); }
-[data-theme="horno"] .visita__mapa iframe { filter: invert(.9) hue-rotate(180deg) grayscale(.3); }
+[data-theme="horno"] .visita__mapa iframe { filter: grayscale(.4) brightness(.85) contrast(1.05); }
 
 /* Pie y botón flotante */
 .pie {
@@ -179,11 +188,13 @@ img, svg { max-width: 100%; }
   .portada__imagen { order: -1; }
   .horno-vitrina { width: min(78%, 360px); }
   .carta { grid-template-columns: 1fr; }
+  .carta--fotos { grid-template-columns: repeat(2, 1fr); }
   .pilares { grid-template-columns: 1fr; gap: 1.75rem; }
   .visita { grid-template-columns: 1fr; }
   .navegacion { display: none; }
   .flotante { display: grid; }
 }
+@media (max-width: 600px) { .carta--fotos { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .carta img { width: 68px; height: 68px; }
 }

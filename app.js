@@ -31,11 +31,24 @@
       '</div></li>';
   }
 
+  function foto(p) {
+    var img = p.imagen
+      ? '<img src="' + escapar(p.imagen) + '" alt="' + escapar(p.nombre) + '" loading="lazy" width="720" height="540">'
+      : '<div class="plato__vacio" aria-hidden="true"></div>';
+    return '<li class="plato">' + img +
+      '<div class="plato__cuerpo">' +
+        '<div class="carta__linea"><span class="carta__nombre">' + escapar(p.nombre) + '</span>' +
+        '<span class="carta__precio">' + precio(p.precio) + '</span></div>' +
+        (p.descripcion ? '<p class="carta__desc">' + escapar(p.descripcion) + '</p>' : '') +
+      '</div></li>';
+  }
+
   function pintar(id, items) {
     var cont = document.getElementById(id);
     if (!cont) return;
+    var plantilla = cont.classList.contains('carta--fotos') ? foto : tarjeta;
     cont.innerHTML = items.length
-      ? items.map(tarjeta).join('')
+      ? items.map(plantilla).join('')
       : '<li class="carta__vacio">Pronto publicaremos esta sección.</li>';
   }
 
