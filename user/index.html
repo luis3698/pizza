@@ -76,37 +76,17 @@
       </div>
 
       <div class="portada__imagen" aria-hidden="true">
-        <svg class="pizza" viewBox="0 0 400 400" role="img">
-          <defs>
-            <radialGradient id="masa" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#f2c777"/><stop offset="1" stop-color="#d98f3a"/></radialGradient>
-            <radialGradient id="salsa" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d63a22"/><stop offset="1" stop-color="#b42a15"/></radialGradient>
-          </defs>
-          <circle cx="200" cy="206" r="186" fill="#000" opacity=".28"/>
-          <circle cx="200" cy="200" r="186" fill="url(#masa)"/>
-          <circle cx="200" cy="200" r="158" fill="url(#salsa)"/>
-          <g fill="#f6e2b0">
-            <path d="M120 150c20-26 56-22 66 4 8 20-14 40-34 36-26-4-46-16-32-40z"/>
-            <path d="M228 120c24-14 58 0 60 26 2 22-22 34-44 28-22-6-34-38-16-54z"/>
-            <path d="M246 214c26-8 52 10 46 36-5 22-34 30-52 18-20-14-20-46 6-54z"/>
-            <path d="M110 238c18-14 46-8 52 14 6 20-12 40-32 38-24-2-40-34-20-52z"/>
-            <path d="M178 276c22-8 46 6 44 28-2 18-26 28-42 18-18-12-20-38-2-46z"/>
-            <path d="M170 96c14-8 36-2 38 14 2 14-16 22-30 18-14-4-20-24-8-32z"/>
-          </g>
-          <g fill="#a3281a" stroke="#7d1d12" stroke-width="2">
-            <circle cx="150" cy="190" r="21"/><circle cx="224" cy="178" r="21"/><circle cx="196" cy="240" r="21"/>
-            <circle cx="262" cy="150" r="19"/><circle cx="130" cy="270" r="19"/><circle cx="270" cy="262" r="19"/>
-            <circle cx="198" cy="132" r="19"/>
-          </g>
-          <g fill="#6d9a45">
-            <path d="M104 202c14-14 30-12 36 0-14 12-28 12-36 0z"/>
-            <path d="M300 200c-14-14-30-12-36 0 14 12 28 12 36 0z"/>
-            <path d="M214 304c14-12 28-8 32 4-14 10-28 8-32-4z"/>
-            <path d="M160 328c-6-14 2-26 14-26 4 14-2 26-14 26z"/>
-          </g>
-          <g stroke="#1a110c" stroke-width="3" stroke-linecap="round" opacity=".5">
-            <path d="M200 14v372M14 200h372M69 69l262 262M331 69L69 331"/>
-          </g>
-        </svg>
+        <figure class="horno-vitrina" id="vitrina">
+          <span class="horno-vitrina__brasa"></span>
+          <div class="horno-vitrina__giro">
+            <picture>
+              <source media="(max-width: 600px)" srcset="../img/pizza-hero-560.webp">
+              <img class="horno-vitrina__pizza" src="../img/pizza-hero.webp" width="1100" height="1100" alt="Pizza de pepperoni recién salida del horno sobre una tabla de madera" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <span class="horno-vitrina__luz"></span>
+          <figcaption class="solo-lectores">Pizza de pepperoni al horno de leña</figcaption>
+        </figure>
       </div>
     </section>
 

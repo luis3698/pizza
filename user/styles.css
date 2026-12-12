@@ -111,7 +111,6 @@ img, svg { max-width: 100%; }
 .datos dt { font-size: .9rem; color: var(--texto-suave); }
 .datos dd { margin: 0; font-weight: 600; }
 .portada__imagen { display: grid; place-items: center; }
-.pizza { width: min(100%, 460px); height: auto; animation: girar 60s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
 /* Secciones */
@@ -178,7 +177,7 @@ img, svg { max-width: 100%; }
 @media (max-width: 900px) {
   .portada { grid-template-columns: 1fr; padding-top: 2rem; gap: 2rem; }
   .portada__imagen { order: -1; }
-  .pizza { width: min(70%, 320px); }
+  .horno-vitrina { width: min(78%, 360px); }
   .carta { grid-template-columns: 1fr; }
   .pilares { grid-template-columns: 1fr; gap: 1.75rem; }
   .visita { grid-template-columns: 1fr; }
@@ -190,6 +189,45 @@ img, svg { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pizza { animation: none; }
+  .horno-vitrina__giro, .horno-vitrina__pizza, .horno-vitrina__brasa { animation: none !important; }
+  .horno-vitrina__pizza { -webkit-mask-image: none; mask-image: none; }
   .boton { transition: none; }
 }
+
+/* Vitrina de la pizza: foto con entrada "barrido" y giro lento.
+   La luz y la sombra no giran, así la pizza se siente real sobre la mesa. */
+@property --barrido { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+
+.horno-vitrina { position: relative; margin: 0; width: min(100%, 500px); aspect-ratio: 1; display: grid; place-items: center; perspective: 900px; }
+.horno-vitrina__brasa {
+  position: absolute; inset: -14%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(242, 118, 27, .38), rgba(242, 118, 27, .12) 55%, transparent 72%);
+  filter: blur(18px); opacity: 0; animation: brasa 1.6s .5s ease-out forwards, latir 5s 2.1s ease-in-out infinite;
+}
+.horno-vitrina__giro {
+  position: relative; width: 100%; height: 100%; border-radius: 50%;
+  box-shadow: 0 40px 60px -20px rgba(0, 0, 0, .65), 0 12px 24px -8px rgba(0, 0, 0, .5);
+  transform: rotateX(var(--inc-x, 0deg)) rotateY(var(--inc-y, 0deg));
+  transition: transform .25s ease-out;
+}
+.horno-vitrina__pizza {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  animation: entrada 1.9s cubic-bezier(.2, .7, .2, 1) both, girar 120s 1.9s linear infinite;
+  -webkit-mask-image: conic-gradient(from -90deg, #000 var(--barrido), transparent calc(var(--barrido) + 1deg));
+  mask-image: conic-gradient(from -90deg, #000 var(--barrido), transparent calc(var(--barrido) + 1deg));
+}
+.horno-vitrina__luz {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(60% 60% at 30% 22%, rgba(255, 236, 200, .28), transparent 60%),
+    radial-gradient(closest-side, transparent 72%, rgba(0, 0, 0, .35));
+  mix-blend-mode: soft-light;
+}
+@keyframes entrada {
+  0%   { --barrido: 0deg;   transform: scale(.82) rotate(-140deg); filter: blur(10px) brightness(.7); }
+  70%  { filter: blur(0) brightness(1.05); }
+  100% { --barrido: 360deg; transform: scale(1) rotate(0deg); filter: none; }
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brasa { to { opacity: 1; } }
+@keyframes latir { 50% { transform: scale(1.04); opacity: .85; } }

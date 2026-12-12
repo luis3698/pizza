@@ -136,6 +136,19 @@
     try { localStorage.setItem('pizzeria-tema', nuevo); } catch (e) {}
   });
 
+  /* ---------- La pizza se inclina un poco hacia el puntero ---------- */
+  var vitrina = document.getElementById('vitrina');
+  if (vitrina && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    var giro = vitrina.querySelector('.horno-vitrina__giro');
+    addEventListener('pointermove', function (e) {
+      var r = vitrina.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      var dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      giro.style.setProperty('--inc-y', (dx * 14).toFixed(2) + 'deg');
+      giro.style.setProperty('--inc-x', (-dy * 14).toFixed(2) + 'deg');
+    }, { passive: true });
+  }
+
   /* ---------- Barra con línea al hacer scroll, año del pie ---------- */
   var barra = document.getElementById('barra');
   addEventListener('scroll', function () { barra.classList.toggle('barra--scroll', scrollY > 8); }, { passive: true });

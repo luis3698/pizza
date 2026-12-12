@@ -80,3 +80,7 @@ This project is licensed under the MIT License. You can refer to the `LICENSE` f
 [Portfolio](https://luis3698.github.io/responsive-personal-portfolio/) ·
 [LinkedIn](https://www.linkedin.com/in/luis-mancilla-750327374/) ·
 [GitHub](https://github.com/luis3698)
+
+## Créditos
+
+- Foto de la pizza del inicio: [Husien Bisky](https://unsplash.com/@husien_bisky1) en [Unsplash](https://unsplash.com/photos/a-whole-pepperoni-pizza-on-a-dark-background-fHX9cScxh4o), bajo la [Licencia de Unsplash](https://unsplash.com/license).
